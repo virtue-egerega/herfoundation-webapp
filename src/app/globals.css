@@ -33,7 +33,6 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-primary-50: var(--healthcare-primary-light);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -44,7 +43,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root { 
+:root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -52,18 +51,22 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.5941 0.2336 21.42); /* Healthcare red/pink */
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(95.523% 0.02 353.682);
-  --secondary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.577 0.245 27.325);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0.05 346);
+  --secondary-foreground: oklch(0.49 0.18 346);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: oklch(0.95 0.05 346);
+  --accent-foreground: oklch(0.49 0.18 346);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.5941 0.2336 21.42);
+  --success: oklch(0.36 0.15 142);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.50 0.18 38);
+  --warning-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.02 346);
+  --input: oklch(0.92 0.02 346);
+  --ring: oklch(0.49 0.18 346);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -71,20 +74,15 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.5941 0.2336 21.42);
-  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-
-  /* Custom healthcare theme colors */
-  --healthcare-primary: oklch(0.5941 0.2336 21.42); /* Main red/pink */
-  --healthcare-primary-light: oklch(0.95 0.05 12); /* Light pink background */
-  --healthcare-secondary: oklch(0.25 0 0); /* Dark gray/black */
-  --healthcare-accent: oklch(0.7 0.15 200); /* Blue accent */
-  --healthcare-success: oklch(0.6 0.15 140); /* Green for success */
-  --healthcare-warning: oklch(0.7 0.15 60); /* Orange for warnings */
+  /* Provide fallback font family variables so next/font is not required at build time */
+  --font-geist-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
 }
 
 .dark {
@@ -127,5 +125,23 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .sidebar-nav-item {
+    @apply flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors;
+  }
+
+  .sidebar-nav-item.active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .sidebar-nav-item:not(.active) {
+    @apply text-foreground hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .stats-card {
+    @apply transition-all duration-200 hover:shadow-md;
   }
 }
